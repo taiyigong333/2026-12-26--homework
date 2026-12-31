@@ -1,10 +1,14 @@
 # 跨场强脑磁共振图像合成
 
-**小组实验报告 · 81 页**　[在线阅读](docs/group-report.pdf) · [下载 PDF（7.1 MB）](docs/group-report.pdf?raw=true)
+**小组实验报告 · 83 页**　[在线阅读](docs/group-report.pdf) · [下载 PDF（含附录 A）](docs/group-report.pdf?raw=true)
 
-**小组完整汇报 · 16 页公开版**　[下载 PPTX（含逐页讲稿）](extensions/bupt-multisequence/slides/group-16.pptx?raw=true) · [下载 PDF](extensions/bupt-multisequence/slides/group-16.pdf?raw=true) · [在线预览](extensions/bupt-multisequence/slides/group-16.pdf)
+**新版小组汇报 · 22 页**　[下载 PPTX（含逐页讲稿）](docs/group-22.pptx?raw=true) · [在线预览 PDF](docs/group-22.pdf)
 
-第 1–11 页沿用小组原稿，第 12–15 页用汇总统计图展示北邮实验，第 16 页共同总结 KCL 与北邮。
+[双路融合与层间平滑实验](extensions/fusion-smoothing/)见新版汇报第 14–15 页和[报告附录 A](docs/group-report.pdf#page=82)。两路预测的反向变化相互抵消，平均抵消量占两路平均幅度的 6.37%。在北邮 10 份实测 3 T 图像上做加噪对照后发现，降噪和混入邻层都能使 SSIM 升高、层间变化减弱。单看这两项指标无法判定是否过度平滑。
+
+**历史汇报 · 16 页公开版**　[下载 PPTX（含逐页讲稿）](extensions/bupt-multisequence/slides/group-16.pptx?raw=true) · [下载 PDF](extensions/bupt-multisequence/slides/group-16.pdf?raw=true) · [在线预览](extensions/bupt-multisequence/slides/group-16.pdf)
+
+16 页版的第 1–11 页沿用小组原稿，第 12–15 页用汇总统计图展示北邮实验，第 16 页共同总结 KCL 与北邮。
 
 从低场脑 MRI 合成 3 T 影像，哪些输入能帮助恢复个体结构？三组课程实验依次比较单层重建、真实邻层与跨设备迁移，以及北邮多序列输入与双路融合。KCL 沿用同一份[受试者划分](splits/kcl_v1.json)（16 人训练、3 人验证、4 人测试）。北邮采用 10 人逐人留一，每折 9 人训练、1 人留出。
 
