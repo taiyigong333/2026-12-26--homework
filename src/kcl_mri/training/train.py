@@ -246,7 +246,11 @@ def smoke(split):
           f"{np.mean(losses[-4:]):.4f}. Reload OK. No weights retained.", flush=True)
 
 
-def run(stage, split, resume):
+def run(stage, split, resume, *, fixed_epochs=None, random_init=False):
+    if random_init and stage != "T2":
+        raise ValueError("Random initialization control is for T2 only")
+    if fixed_epochs is not None and (fixed_epochs < 2 or fixed_epochs % 2):
+        raise ValueError("Validation requires an even epoch budget")
     seed_all(SEED)
     started = time.perf_counter()
     started_utc = datetime.now(timezone.utc).isoformat()
@@ -259,6 +263,12 @@ def run(stage, split, resume):
     out = RUNS / stage
     last = out / "last.pth"
     parent = None if stage == "W" else RUNS / ("A/best.pth" if stage == "T2" else "W/last.pth")
+    if fixed_epochs is not None:
+        target = cap = fixed_epochs
+    if random_init:
+        parent = None
+        out = RUNS / "T2_random"
+        last = out / "last.pth"
     if out.exists() and any(out.iterdir()) and not resume:
         raise FileExistsError(f"Existing {out}. Pass --resume to recover or skip completed runs.")
     print(f"Loading {stage}, device {DEVICE}", flush=True)
@@ -328,8 +338,10 @@ def run(stage, split, resume):
             best_epoch = select_best(rows)["epoch"]
             cutoff = max(r["ssim"] for r in rows if "ssim" in r) - 0.001
             candidate = out / f"candidate_{epoch}.pth"
-            if means["ssim"] >= cutoff or epoch == 12:
+            if means["ssim"] >= cutoff or epoch == 12 or (fixed_epochs and epoch == target):
                 save(snapshot, candidate)
+            if fixed_epochs and epoch == target:
+                publish(candidate, out / "final.pth")
             if epoch == 12:
                 publish(candidate, out / "epoch12.pth")
             publish(out / f"candidate_{best_epoch}.pth", out / "best.pth")
